@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>News Headlines</h2>
+{% if session.get("role") in ["Normal", "Admin"] %}
+<a href="{{ url_for('add_news') }}" class="button">Add News</a>
+{% endif %}
+<ul>
+{% for news in news_list %}
+    <li>
+        <strong>{{ news.headline }}</strong> - {{ news.category }} - by {{ news.author }} ({{ news.date }})
+        <p>{{ news.description }}</p>
+        {% if session.get("role") == "Admin" %}
+        <a href="{{ url_for('delete_news', headline=news.headline) }}" class="button">Delete</a>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}
